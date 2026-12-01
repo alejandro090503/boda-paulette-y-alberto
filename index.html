@@ -3526,7 +3526,7 @@ html,body{background:#F7E7CE !important;color:#121212 !important}
 body{box-shadow:none !important}
 body::before{background:url('fondos/lino-beige-luz.webp') center/cover no-repeat !important;opacity:1 !important;filter:none !important}
 .ink-bg,.fx-bg,.gui,.vel,.vel-w,.vl,.vl-ch,.orn-lat-l,.orn-lat-r,.orn-gl,.kx-flare,.kx-halo,.kx-sheen,.kx-line,.kx-rim,#petals,
-#musicBtn,.sec-draw,.sec-medal{display:none !important}
+.sec-draw,.sec-medal{display:none !important}
 section,body > footer{background:transparent !important}
 
 /* Tipografía: la de la fecha del hero (Cinzel) en títulos y subtítulos; sin cursivas */
@@ -3810,7 +3810,7 @@ html body *:not(svg):not(path){font-style:normal !important}
 
 <!-- LOADER -->
 <!-- Música ambiental -->
-<!-- sin música por ahora (cliente 24-nov) -->
+<audio id="bgMusic" src="cancion.mp3?v=3" loop preload="none"></audio>
 
 <!-- Botón flotante de música · disco de vinilo -->
 <button id="musicBtn" class="pa-vinyl-btn" type="button" aria-label="Reproducir música">
@@ -4336,7 +4336,7 @@ html body *:not(svg):not(path){font-style:normal !important}
       <div class="pa-env-msg" id="paEnvMsg" aria-live="polite">
         <p class="pa-env-title">Tu presencia es nuestro regalo</p>
         <span class="pa-env-div" aria-hidden="true">&#10022;</span>
-        <p class="pa-env-desc">Si deseas tener un detalle con nosotros, preparamos una mesa de regalos en Amazon.</p>
+        <p class="pa-env-desc">Si deseas tener un detalle con nosotros, preparamos una mesa de regalos en Amazon y en Liverpool.</p>
       </div>
     </div>
 
@@ -4347,6 +4347,14 @@ html body *:not(svg):not(path){font-style:normal !important}
         <span class="gx-kicker">Amazon México</span>
         <span class="gx-title">Mesa de regalos</span>
         <span class="gx-txt">Elige un detalle de nuestra lista y te lo enviamos directo.</span>
+        <span class="gx-btn">Ver mesa de regalos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="gx-card sheen" href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60091480" target="_blank" rel="noopener">
+        <span class="gx-frame" aria-hidden="true"></span>
+        <span class="gx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 7V5a3 3 0 016 0v2"/></svg></span>
+        <span class="gx-kicker">Liverpool</span>
+        <span class="gx-title">Mesa de regalos</span>
+        <span class="gx-txt">Número de evento: 60091480</span>
         <span class="gx-btn">Ver mesa de regalos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
       <div class="gx-card gx-bank">
@@ -5344,7 +5352,7 @@ function toast(msg) {
   setTimeout(() => t.classList.remove('show'), 3000);
 }
 
-/* ── MÚSICA AMBIENTAL · Clair de Lune (Debussy), piano ── */
+/* ── MÚSICA AMBIENTAL · Qué más puedo pedir (sax cover), pedida por la clienta 1-dic ── */
 (function(){
   const audio = document.getElementById('bgMusic');
   const btn   = document.getElementById('musicBtn');
@@ -5408,7 +5416,7 @@ function toast(msg) {
    - Si el archivo de la cancion falla (404, host caido, HTML en vez de mp3) se usa una de respaldo. */
 (function(){
   if(window.__elyAudio2) return; window.__elyAudio2=1;
-  var FALLBACK='cancion.mp3?r=2';
+  var FALLBACK='cancion.mp3?r=3';
   var forced=false, gestured=false;
   function A(){ return document.querySelector('audio'); }
   function toFallback(a){
